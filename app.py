@@ -32,8 +32,8 @@ with st.sidebar:
     top_p = st.slider("Top-p", 0.1, 1.0, 0.9, 0.05)
     st.caption("Lower temperature generally makes generation less random.")
 
-if not model_id or "sheernaz" in model_id:
-    st.warning("Enter your actual Hugging Face model ID in the sidebar or set the HF_MODEL_ID environment variable.")
+if not model_id.strip():
+    st.warning("Please enter your Hugging Face model ID.")
     st.stop()
 
 try:
